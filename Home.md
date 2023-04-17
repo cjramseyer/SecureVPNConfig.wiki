@@ -6,5 +6,37 @@ I test our products, the configuration, and build sample environments to test pr
 
 One of the challenges that I have is often solving a problem requires certain timelines.  I want to have access to my lab environment 24/7.  While I work from home, I enjoy travelling, and can certainly working remote as long as I can maintain reliable connectivity to my environment.  As of this writing, my lab currently has 25+ servers running 24/7 plus various other servers as needed to complete additional tasks.
 
-My configuration for remote access consisted of WireGuard with port forwarding configure in my firewall, along with open ports for my self-hosted password manager.  Though this is not awful, this is certainly not an ideal configuration.
+My configuration for remote access consisted of WireGuard with port forwarding configure in my firewall, along with open ports for my self-hosted password manager.  Though this is not awful, this is certainly not an ideal configuration from a security standpoint.  Several issues exist with this configuration, first, there are open ports on the firewall, second, the distribution of VPN connectivity for Wireguard if there are multiple users is not secure as the configuration file for a user is in plain text.  This is not a criticism of Wireguard, just of the distribution of the config for a given user.
+
+## A Secure solution
+
+To fix this, the following goals had to be met:
+
+- No port forwarding
+- User authentication (idealy via Azure AD)
+- Multi-factor authentication
+- Low/No cost
+- Relatively small footprint
+
+All of this was acheived using Cloudflare Tunnels, OpenVPN, AzureAD, and Active Directory.
+
+Active Directory is certainly not required but necessary in my environment for the tasks I have to complete.
+
+Once setup, a user connects as follows:
+
+- Open a chosen url (myvpn.company.com)
+- Authenticate using AzureAD + MFA
+- Get to the OpenVPN login page
+- Login to the VPN and connect.
+
+To set this up in your environment, you will need the following:
+
+- A Cloudflare account (A free option is available and will support this configuration)
+- OpenVPN Access Server (free download, support 2 simultaneous user connections)
+- AzureAD (M365 developer instance is sfree and sufficient for this solution.  Support up to 25 users)
+
+Optional items (used in my setup, I will cover them later i the instructions):
+
+- Active Directory (Optional)
+- Azure AD Connect (Optional)
 
