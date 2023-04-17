@@ -42,5 +42,6 @@ Optional items (used in my setup, I will cover them later i the instructions):
 
 ## Steps to setup
 
-1. Enroll and deploy Micrsoft M365 Azure AD Tenant (M365 Developer)[https://developer.microsoft.com/en-us/microsoft-365/dev-program]
+1. Enroll and deploy Micrsoft M365 Azure AD Tenant [M365 Developer](https://developer.microsoft.com/en-us/microsoft-365/dev-program)
 2. Create Cloudflare Free account [Cloudflare](https://www.cloudflare.com/)
+3. Download OpenVPN [OpenVPN AS](https://openvpn.net/community-downloads/)
