@@ -40,3 +40,7 @@ Optional items (used in my setup, I will cover them later i the instructions):
 - Active Directory (Optional)
 - Azure AD Connect (Optional)
 
+## Steps to setup
+
+1. Enroll and deploy Micrsoft M365 Azure AD Tenant (M365 Developer)[https://developer.microsoft.com/en-us/microsoft-365/dev-program]
+2. Create Cloudflare Free account (Cloudflare)[https://www.cloudflare.com/]
