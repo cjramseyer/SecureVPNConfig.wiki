@@ -13,7 +13,7 @@ My configuration for remote access used to consist of WireGuard with port forwar
 To fix this, the following goals had to be met:
 
 - No port forwarding
-- User authentication (idealy via Azure AD)
+- User authentication (via Azure AD Tenant)
 - Multi-factor authentication
 - Low/No cost
 - Relatively small footprint
