@@ -45,4 +45,11 @@ Optional items (used in my setup, I will cover them later i the instructions):
 
 1. Enroll and deploy Micrsoft M365 Azure AD Tenant - [M365 Developer](https://developer.microsoft.com/en-us/microsoft-365/dev-program)
 2. Create Cloudflare Free account - [Cloudflare](https://www.cloudflare.com/)
-3. Download Twingate Client - [Twingate](https://www.twingate.com/docs/clients)
+  A. Create a Tunnel in your Cloudflare account (this will connect to an on-prem endpoint for the tunnel
+  B. Add individual endpoints for the services/applications you want to make available externally
+  C. Configure access policies to protect the services and applications (not everything has built-in auth and MFA)
+3. Setup a Twingate account/network [Twingate](https://www.twingate.com)
+4. Setup at least 1 Twingate endpoint via docker on-prem
+5. Download/Install the Twingate Client - [Twingate](https://www.twingate.com/docs/clients)
+6. Configure authentication to your Twingate environment
+7. Configure groups to define who is allowed to access which devices or parts of your network
